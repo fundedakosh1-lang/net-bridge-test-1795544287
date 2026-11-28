@@ -6,4 +6,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo BRIDGE_OK; curl -s -o /dev/null -w "oracle:%{http_code}\n" --max-time 15 https://www.oracle.com/cloud/free/; curl -s -o /dev/null -w "google:%{http_code}\n" --max-time 15 https://cloud.google.com/free
+          echo BRIDGE_OK; for u in https://temp-mail.org https://1secmail.com https://mailinator.com https://api.github.com; do echo -n "$u "; curl -sS -o /dev/null -w "%{http_code}\n" -m 10 -L "$u" || true; done
