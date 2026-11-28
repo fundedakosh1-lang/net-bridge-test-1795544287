@@ -6,4 +6,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo TEST_OK; python3 -c "print(2+2)"
+          for u in api.mail.tm www.1secmail.com api.guerrillamail.com yopmail.com temp-mail.org maildrop.cc; do echo "SITE $u $(curl -s -o /dev/null -w %{http_code} -m 10 https://$u/)"; done
