@@ -6,23 +6,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          python3 - <<'PY'
-          import urllib.request, ssl, re
-          ctx=ssl._create_unverified_context()
-          urls=['https://www.oracle.com/cloud/free/', 'https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm', 'https://docs.github.com/en/codespaces/overview', 'https://docs.github.com/en/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces', 'https://cloud.google.com/shell/docs/features', 'https://www.kaggle.com/docs/notebooks', 'https://huggingface.co/docs/hub/spaces-overview', 'https://www.koyeb.com/pricing', 'https://render.com/pricing', 'https://fly.io/docs/about/pricing/', 'https://railway.com/pricing', 'https://replit.com/pricing', 'https://glitch.com/pricing', 'https://aws.amazon.com/free/free-tier-faqs/', 'https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/', 'https://aws.amazon.com/cloud9/', 'https://www.gitpod.io/pricing', 'https://lightning.ai/pricing', 'https://studiolab.sagemaker.aws/', 'https://mybinder.org/', 'https://cocalc.com/pricing', 'https://paiza.cloud/en/', 'https://instabox.sh/']
-          for u in urls:
-              try:
-                  req=urllib.request.Request(u, headers={'User-Agent':'Mozilla/5.0 (compatible; research)'})
-                  html=urllib.request.urlopen(req, timeout=25, context=ctx).read().decode('utf-8','ignore')
-                  txt=re.sub(r'<script.*?</script>|<style.*?</style>',' ',html,flags=re.S)
-                  txt=re.sub(r'<[^>]+>',' ',txt); txt=re.sub(r'\s+',' ',txt)
-                  hits=[]
-                  for m in re.finditer(r'.{0,100}(\d+(?:\.\d+)?\s?(?:GB|GiB|MB|vCPU|OCPU|cores?|hours?|RAM|minutes)).{0,100}', txt, re.I):
-                      s=m.group(0).strip()
-                      if s not in hits: hits.append(s)
-                      if len(hits)>=10: break
-                  print('URL',u,'LEN',len(txt))
-                  for h in hits: print(' HIT',h)
-              except Exception as e:
-                  print('URL',u,'ERR',str(e)[:160])
-          PY
+          curl -s -m 15 https://api.ipify.org; echo; curl -s -m 20 -A "Mozilla/5.0" "https://html.duckduckgo.com/html/?q=free+vps+no+credit+card" -o ddg.html -w "%{http_code}\n"; grep -o "result__a[^>]*>[^<]*" ddg.html | head -5; echo "--- google ---"; curl -s -m 15 -o /dev/null -w "%{http_code}\n" "https://www.google.com/search?q=test"
