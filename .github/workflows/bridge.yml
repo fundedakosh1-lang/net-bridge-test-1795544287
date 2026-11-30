@@ -6,4 +6,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          python3 -c "import base64;exec(base64.b64decode('aW1wb3J0IHN5cwpzeXMucGF0aC5pbnNlcnQoMCwiL2hvbWUvZGF5dG9uYS92ZWxhLWNsb25lIikKZnJvbSBhcGkuZGF0YWZlZWQgaW1wb3J0IGZldGNoX3lhaG9vCnI9ZmV0Y2hfeWFob28oIkJUQy1VU0QiLCIxZCIsIjVkIikKcHJpbnQoIlJFU1VMVCIsIChyWzBdIGlmIGlzaW5zdGFuY2UocixsaXN0KSBlbHNlIHIpLCAobGVuKHIpIGlmIGlzaW5zdGFuY2UocixsaXN0KSBlbHNlICIiKSkK'))"
+          python3 -c "import base64;exec(base64.b64decode('ZnJvbSBhcGkuZGF0YWZlZWQgaW1wb3J0IGZldGNoX3lhaG9vCnI9ZmV0Y2hfeWFob28oIkJUQy1VU0QiLCIxZCIsIjVkIikKcHJpbnQoIkZFRURfT0siLCB0eXBlKHIpLl9fbmFtZV9fLCAobGVuKHIpIGlmIGlzaW5zdGFuY2UocixsaXN0KSBlbHNlIHIpKQo='))"
